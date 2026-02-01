@@ -1,0 +1,210 @@
+/* --- 1. SETUP & VARIABLES --- */
+:root {
+  --primary-color: #4f46e5; /* Indigo modern */
+  --primary-hover: #4338ca;
+  --bg-gradient-1: #0f172a;
+  --bg-gradient-2: #334155;
+  --bg-gradient-3: #1e1b4b;
+  --white: #ffffff;
+  --gray-light: #f3f4f6;
+  --text-dark: #1f2937;
+  --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden; /* Mencegah scroll pada body */
+  background: #0f172a;
+  color: var(--text-dark);
+}
+
+/* --- 2. ANIMATED BACKGROUND --- */
+.background-animate {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 400%;
+  height: 400%;
+  z-index: -1;
+  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  opacity: 0.15; /* Supaya tidak terlalu mencolok */
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* --- 3. MAIN CONTAINER (GLASS EFFECT) --- */
+.container {
+  width: 100%;
+  max-width: 500px;
+  height: 85vh; /* Tinggi responsif */
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px); /* Efek kaca buram */
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* --- 4. HEADER --- */
+header {
+  padding: 20px;
+  background: var(--white);
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+header h1 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #10b981; /* Green online */
+  border-radius: 50%;
+  box-shadow: 0 0 5px #10b981;
+}
+
+/* --- 5. CHAT AREA --- */
+.chat-box {
+  flex: 1; /* Mengisi sisa ruang */
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column; /* Stack vertikal */
+  gap: 15px;
+  background-color: #f8fafc;
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar Customization */
+.chat-box::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-box::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chat-box::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 10px;
+}
+
+/* --- 6. BUBBLES --- */
+.message {
+  max-width: 80%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  position: relative;
+  word-wrap: break-word;
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Animasi muncul */
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* User Bubble (Right) */
+.message.user {
+  align-self: flex-end; /* Pengganti float: right */
+  background: var(--primary-color);
+  color: white;
+  border-bottom-right-radius: 2px;
+  box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2);
+}
+
+/* Bot Bubble (Left) */
+.message.bot {
+  align-self: flex-start; /* Pengganti float: left */
+  background: var(--white);
+  color: var(--text-dark);
+  border: 1px solid #e2e8f0;
+  border-bottom-left-radius: 2px;
+}
+
+/* --- 7. INPUT AREA --- */
+form {
+  padding: 20px;
+  background: var(--white);
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  gap: 10px;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 14px 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 50px;
+  font-size: 1rem;
+  background-color: #f8fafc;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  background-color: var(--white);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+button {
+  width: 50px;
+  height: 50px;
+  border: none;
+  background-color: var(--primary-color);
+  color: white;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 10px -1px rgba(0, 0, 0, 0.2);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* Responsiveness Mobile */
+@media (max-width: 600px) {
+  .container {
+    height: 100vh;
+    border-radius: 0;
+    max-width: 100%;
+  }
+}
