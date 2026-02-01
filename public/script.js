@@ -56,3 +56,6 @@ form.addEventListener('submit', async function (e) {
 
   chatBox.scrollTop = chatBox.scrollHeight;
 });
+// Di script.js
+const botMessageElement = appendMessage('bot', ''); // Kirim string kosong dulu
+botMessageElement.innerHTML = `<div class="typing-indicator"><span></span><span></span><span></span></div>`; 
